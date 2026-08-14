@@ -31,13 +31,16 @@ export function admin(): SupabaseClient {
 export function verifyInitData(initData: string): TelegramIdentity {
   const token = process.env["TELEGRAM_BOT_TOKEN"];
 
-  console.log(
-    "TELEGRAM_BOT_TOKEN exists:",
-    !!process.env["TELEGRAM_BOT_TOKEN"]
-  );
+  console.log("Backend env:", {
+    telegram: !!process.env["TELEGRAM_BOT_TOKEN"],
+    supabaseUrl: !!process.env["SUPABASE_URL"],
+    supabaseServiceKey: !!process.env["SUPABASE_SERVICE_ROLE_KEY"],
+  });
 
   if (!token) throw new ConfigError("TELEGRAM_BOT_TOKEN is not configured");
   if (!initData) throw new AuthError("Telegram authentication is required");
+
+
 
   const params = new URLSearchParams(initData);
   const hash = params.get("hash");
