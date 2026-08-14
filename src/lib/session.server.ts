@@ -21,21 +21,11 @@ export class AuthError extends Error {
 /**
  * Creates a Supabase admin client using the server-only service role key.
  */
-export function admin(): SupabaseClient {
-  const url = process.env["SUPABASE_URL"];
-  const key = process.env["SUPABASE_SERVICE_ROLE_KEY"];
-
-  if (!url || !key) {
-    throw new ConfigError("Backend keys are not configured");
-  }
-
-  return createClient(url, key, {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-    },
-  });
-}
+console.log("🔥 SUPABASE CONFIG TEST", {
+  url: process.env["SUPABASE_URL"]?.trim(),
+  keyPrefix: process.env["SUPABASE_SERVICE_ROLE_KEY"]?.trim().slice(0, 12),
+  keyLength: process.env["SUPABASE_SERVICE_ROLE_KEY"]?.trim().length,
+});
 
 /**
  * Verifies Telegram WebApp initData server-side.
